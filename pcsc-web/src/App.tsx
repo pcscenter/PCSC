@@ -159,7 +159,7 @@ export default function App() {
   return (
     <div className="app-root min-h-screen bg-[var(--c-bg)] text-[var(--c-text)] font-body selection:bg-[#E4A63B] selection:text-[#0B1830] transition-colors duration-300" data-theme={theme}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
         .app-root {
           --c-bg: #F3F5EF;
@@ -208,9 +208,9 @@ export default function App() {
           --c-dot: rgba(255,255,255,0.06);
         }
 
-        .font-display { font-family: 'Space Grotesk', ui-sans-serif, sans-serif; }
-        .font-body { font-family: 'IBM Plex Sans', ui-sans-serif, sans-serif; }
-        .font-mono-chem { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+        .font-display { font-family: 'Poppins', ui-sans-serif, sans-serif; }
+        .font-body { font-family: 'Poppins', ui-sans-serif, sans-serif; }
+        .font-mono-chem { font-family: 'Poppins', ui-sans-serif, sans-serif; }
         .paper-grid {
           background-image: radial-gradient(var(--c-dot) 1px, transparent 1px);
           background-size: 22px 22px;
@@ -480,11 +480,13 @@ export default function App() {
 
       {/* 3. BATCHES */}
       <section id="courses" className="py-20 px-6 bg-[var(--c-bg-band)] ink-grid">
-        <div className="max-w-6xl mx-auto space-y-10">
+        <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
             <Eyebrow>The Syllabus</Eyebrow>
-            <h2 className="font-display text-3xl font-bold text-white">Batches & Timetable</h2>
-            <p className="text-slate-400 max-w-xl mx-auto text-sm">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white">
+              Batches &amp; Timetable
+            </h2>
+            <p className="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
               Structured programs covering WB Board, ICSE and ISC syllabus, with dedicated practice modules for every class.
             </p>
           </div>
@@ -493,40 +495,90 @@ export default function App() {
             <Loader label="LOADING BATCHES…" />
           ) : batches.length === 0 ? (
             <p className="text-center py-12 text-slate-400 text-sm">
-              Batch details aren't available right now. Contact us for current timings.
+              Batch details aren&apos;t available right now. Contact us for current timings.
             </p>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div
+              className={`grid gap-6 ${batches.length === 1
+                  ? 'max-w-md mx-auto'
+                  : batches.length === 2
+                    ? 'md:grid-cols-2 max-w-3xl mx-auto'
+                    : batches.length === 3
+                      ? 'md:grid-cols-3'
+                      : 'md:grid-cols-2 lg:grid-cols-4'
+                }`}
+            >
               {batches.map((batch) => {
                 const status = batch.status ? batchStatus[batch.status] : undefined
+
+                // Clean up raw CMS values (e.g., "12" -> "Class 12", "700" -> "₹700")
+                const formattedClass = /^\d+$/.test(batch.targetClass?.trim() || '')
+                  ? `Class ${batch.targetClass.trim()}`
+                  : batch.targetClass
+
+                const formattedFees =
+                  batch.fees && /^\d+(\.\d+)?$/.test(String(batch.fees).trim())
+                    ? `₹${batch.fees}`
+                    : batch.fees
+
                 return (
                   <motion.div
                     key={batch._id}
-                    whileHover={{ y: -6 }}
-                    className="group bg-[var(--c-surface-band)] border border-[var(--c-border-band)] hover:border-[var(--c-accent)]/50 rounded-2xl p-5 flex flex-col transition-colors"
+                    whileHover={{ y: -5 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                    className="group relative bg-gradient-to-b from-white/[0.04] to-[var(--c-surface-band)] border border-[var(--c-border-band)] hover:border-[var(--c-accent)]/60 rounded-2xl p-6 flex flex-col justify-between shadow-lg shadow-black/20 transition-all duration-300"
                   >
-                    <div className="flex items-center justify-between gap-2 flex-wrap font-mono-chem">
-                      <span className="text-[11px] text-[var(--c-teal-band)] tracking-widest uppercase">{batch.targetClass}</span>
-                      {status && (
-                        <span className={`text-[10px] px-2 py-1 rounded-full ${status.className}`}>{status.label}</span>
-                      )}
+                    {/* Subtle top accent glow on hover */}
+                    <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--c-accent)]/0 group-hover:via-[var(--c-accent)]/70 to-transparent transition-all duration-300" />
+
+                    <div>
+                      {/* Top Row: Target Class Pill + Status */}
+                      <div className="flex items-center justify-between gap-2 flex-wrap font-mono-chem">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--c-teal-band)]/10 border border-[var(--c-teal-band)]/25 text-[11px] font-medium text-[var(--c-teal-band)] tracking-wider uppercase">
+                          {formattedClass}
+                        </span>
+                        {status && (
+                          <span
+                            className={`text-[11px] font-medium px-2.5 py-1 rounded-full ${status.className}`}
+                          >
+                            {status.label}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Title & Description */}
+                      <div className="mt-5 space-y-2">
+                        <h3 className="font-display font-bold text-xl text-white group-hover:text-[var(--c-accent)] transition-colors leading-snug">
+                          {batch.title}
+                        </h3>
+                        <p className="text-sm text-slate-400 leading-relaxed line-clamp-3">
+                          {batch.description ||
+                            'Complete syllabus coverage, weekly problem-solving sessions & mock tests.'}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="my-5 flex-1 space-y-2">
-                      <h3 className="font-display font-bold text-xl text-white group-hover:text-[var(--c-accent)] transition-colors leading-snug">
-                        {batch.title}
-                      </h3>
-                      {batch.description && (
-                        <p className="text-sm text-slate-400 leading-relaxed">{batch.description}</p>
-                      )}
-                      {batch.fees && (
-                        <p className="text-sm font-semibold text-slate-200">Fees: {batch.fees}</p>
-                      )}
-                    </div>
+                    {/* Bottom Structured Details Box */}
+                    <div className="mt-6 pt-4 border-t border-white/10 space-y-3">
+                      {/* Schedule */}
+                      <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                        <Clock className="w-4 h-4 text-[var(--c-accent)] shrink-0 mt-0.5" />
+                        <span className="font-mono-chem uppercase tracking-wide leading-relaxed whitespace-pre-line">
+                          {batch.schedule}
+                        </span>
+                      </div>
 
-                    <div className="pt-4 border-t border-[var(--c-border-band)] flex items-start gap-2 text-[11px] text-[var(--c-accent)] font-mono-chem">
-                      <Clock className="w-3.5 h-3.5 shrink-0" />
-                      <span className="whitespace-pre-line">{batch.schedule}</span>
+                      {/* Fees Row */}
+                      {formattedFees && (
+                        <div className="flex items-center justify-between rounded-xl bg-black/25 border border-white/5 px-3.5 py-2.5">
+                          <span className="text-[11px] font-mono-chem uppercase tracking-wider text-slate-400">
+                            Monthly Fee
+                          </span>
+                          <span className="font-display font-bold text-base text-white">
+                            {formattedFees}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 )
