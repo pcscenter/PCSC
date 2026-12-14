@@ -369,7 +369,7 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Director — premium "periodic element" tile */}
+                    {/* Director — premium "periodic element" tile */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -380,11 +380,6 @@ export default function App() {
             <div className="absolute -inset-px rounded-[1.85rem] bg-gradient-to-br from-[var(--c-accent)]/50 via-[var(--c-teal-band)]/20 to-transparent opacity-70" />
 
             <div className="relative bg-[var(--c-surface-band)] border border-[var(--c-border-band)] rounded-[1.75rem] p-6 shadow-2xl overflow-hidden">
-              {/* decorative faint ring behind the symbol */}
-              <svg className="orbit-slow-soft pointer-events-none absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-52 h-52 opacity-20" viewBox="0 0 200 200">
-                <polygon points="100,4 186,52 186,148 100,196 14,148 14,52" fill="none" stroke="#E4A63B" strokeWidth="1" />
-              </svg>
-
               <div className="relative flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 bg-[var(--c-accent)]/15 border border-[var(--c-accent)]/30 text-[var(--c-accent)] text-[9px] font-mono-chem font-semibold uppercase tracking-widest px-2 py-1 rounded-full">
                   <Award className="w-3 h-3" /> Lead Educator
@@ -402,8 +397,14 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="relative text-center py-7">
-                <span className="font-display block text-6xl font-bold text-white leading-none">Pc</span>
+              <div className="relative text-center py-7 justify-center flex flex-col items-center">
+                {/* Image and hexagon share one wrapper, so their centres always match */}
+                <div className="relative w-1/2 aspect-square">
+                  <svg className="orbit-slow-soft pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 max-w-none opacity-20" viewBox="0 0 200 200">
+                    <polygon points="100,4 186,52 186,148 100,196 14,148 14,52" fill="none" stroke="#E4A63B" strokeWidth="1" />
+                  </svg>
+                  <img src="./image.png" alt="Somnath Periyal" className="relative w-full h-full rounded-full object-cover" />
+                </div>
                 <span className="font-mono-chem block text-[10px] text-slate-400 tracking-[0.3em] mt-2">PROGRESSIVE&nbsp;CHEMISTRY</span>
               </div>
 
