@@ -751,7 +751,7 @@ export default function App() {
           <div className="bg-slate-200 rounded-3xl overflow-hidden h-80 border border-[var(--c-border)] shadow-inner">
             <iframe
               title="Study Center Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.02345!2d88.36388!3d22.57264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JzIxLjUiTiA4OMKwMjEnNTAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin"
               className="w-full h-full border-0"
               loading="lazy"
             />
