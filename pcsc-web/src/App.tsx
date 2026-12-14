@@ -8,7 +8,7 @@ import {
   GraduationCap, Award, Sun, Moon, Menu, X
 } from 'lucide-react'
 import { client } from './sanityClient'
-import type { Notice, StudyMaterial, GalleryItem } from './types'
+import type { Notice, StudyMaterial, GalleryItem, Batch } from './types'
 
 import type { Variants } from 'framer-motion'
 
@@ -76,10 +76,17 @@ function Loader({ label }: { label: string }) {
   )
 }
 
+const batchStatus = {
+  open: { label: 'Admissions open', className: 'bg-[#7FD1C3]/15 text-[#7FD1C3]' },
+  'filling-fast': { label: 'Filling fast', className: 'bg-[#E4A63B]/15 text-[#E4A63B]' },
+  closed: { label: 'Closed', className: 'bg-[#FF8A65]/15 text-[#FF8A65]' },
+}
+
 export default function App() {
   const [notices, setNotices] = useState<Notice[]>([])
   const [materials, setMaterials] = useState<StudyMaterial[]>([])
   const [gallery, setGallery] = useState<GalleryItem[]>([])
+  const [batches, setBatches] = useState<Batch[]>([])
   const [loading, setLoading] = useState(true)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -87,14 +94,19 @@ export default function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [noticeData, materialData, galleryData] = await Promise.all([
+        const [noticeData, materialData, galleryData, batchData] = await Promise.all([
           client.fetch<Notice[]>(`*[_type == "notice"] | order(date desc)`),
           client.fetch<StudyMaterial[]>(`*[_type == "studyMaterial"]{ _id, title, classCategory, "pdfUrl": pdfFile.asset->url }`),
-          client.fetch<GalleryItem[]>(`*[_type == "gallery"]{ _id, caption, "imageUrl": image.asset->url }`)
+          client.fetch<GalleryItem[]>(`*[_type == "gallery"]{ _id, caption, "imageUrl": image.asset->url }`),
+          client.fetch<Batch[]>(`*[_type == "batch"]{ _id, title, targetClass, schedule, fees, status, description }`),
         ])
         setNotices(noticeData)
         setMaterials(materialData)
         setGallery(galleryData)
+        // numeric: true keeps "Class 9" before "Class 10"
+        setBatches([...batchData].sort((a, b) =>
+          (a.targetClass ?? '').localeCompare(b.targetClass ?? '', undefined, { numeric: true })
+        ))
       } catch (err) {
         console.error('Sanity fetch error:', err)
       } finally {
@@ -135,13 +147,6 @@ export default function App() {
     { label: 'Gallery', href: '#gallery' },
     { label: 'Downloads', href: '#downloads' },
     { label: 'Contact', href: '#contact' },
-  ]
-
-  const courses = [
-    { roman: 'IX', symbol: 'Ch', board: 'WB Board / ICSE', subject: 'General Science & Chemistry', timing: 'Mon · Wed · Fri — 4:00 PM' },
-    { roman: 'X', symbol: 'Ph', board: 'WB Board / ICSE', subject: 'Physical Science & Chemistry', timing: 'Tue · Thu · Sat — 4:00 PM' },
-    { roman: 'XI', symbol: 'Or', board: 'WB Board / ISC', subject: 'Physical, Organic & Inorganic', timing: 'Mon · Wed · Fri — 6:00 PM' },
-    { roman: 'XII', symbol: 'Ex', board: 'WB Board / ISC', subject: 'Advanced Board & Entrance Chemistry', timing: 'Tue · Thu · Sat — 6:00 PM' },
   ]
 
   const stats = [
@@ -369,7 +374,7 @@ export default function App() {
             </div>
           </motion.div>
 
-                    {/* Director — premium "periodic element" tile */}
+          {/* Director — premium "periodic element" tile */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -467,7 +472,7 @@ export default function App() {
         </div>
       </motion.section>
 
-      {/* 3. COURSES — periodic tiles */}
+      {/* 3. BATCHES */}
       <section id="courses" className="py-20 px-6 bg-[var(--c-bg-band)] ink-grid">
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="text-center space-y-3">
@@ -478,30 +483,50 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {courses.map((course, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -6 }}
-                className="group relative bg-[var(--c-surface-band)] border border-[var(--c-border-band)] hover:border-[var(--c-accent)]/50 rounded-2xl p-5 flex flex-col justify-between transition-colors"
-              >
-                <div className="flex items-start justify-between font-mono-chem">
-                  <span className="text-[11px] text-[var(--c-teal-band)] tracking-widest">CLASS {course.roman}</span>
-                  <span className="text-[10px] text-slate-500 text-right leading-tight">{course.board}</span>
-                </div>
+          {loading ? (
+            <Loader label="LOADING BATCHES…" />
+          ) : batches.length === 0 ? (
+            <p className="text-center py-12 text-slate-400 text-sm">
+              Batch details aren't available right now. Contact us for current timings.
+            </p>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {batches.map((batch) => {
+                const status = batch.status ? batchStatus[batch.status] : undefined
+                return (
+                  <motion.div
+                    key={batch._id}
+                    whileHover={{ y: -6 }}
+                    className="group bg-[var(--c-surface-band)] border border-[var(--c-border-band)] hover:border-[var(--c-accent)]/50 rounded-2xl p-5 flex flex-col transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap font-mono-chem">
+                      <span className="text-[11px] text-[var(--c-teal-band)] tracking-widest uppercase">{batch.targetClass}</span>
+                      {status && (
+                        <span className={`text-[10px] px-2 py-1 rounded-full ${status.className}`}>{status.label}</span>
+                      )}
+                    </div>
 
-                <div className="my-5">
-                  <span className="font-display block text-5xl font-bold text-white group-hover:text-[var(--c-accent)] transition-colors">{course.symbol}</span>
-                  <h3 className="font-body font-semibold text-sm text-slate-300 mt-3 leading-snug">{course.subject}</h3>
-                </div>
+                    <div className="my-5 flex-1 space-y-2">
+                      <h3 className="font-display font-bold text-xl text-white group-hover:text-[var(--c-accent)] transition-colors leading-snug">
+                        {batch.title}
+                      </h3>
+                      {batch.description && (
+                        <p className="text-sm text-slate-400 leading-relaxed">{batch.description}</p>
+                      )}
+                      {batch.fees && (
+                        <p className="text-sm font-semibold text-slate-200">Fees: {batch.fees}</p>
+                      )}
+                    </div>
 
-                <div className="pt-4 border-t border-[var(--c-border-band)] flex items-center gap-2 text-[11px] text-[var(--c-accent)] font-mono-chem">
-                  <Clock className="w-3.5 h-3.5 shrink-0" />
-                  <span>{course.timing}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                    <div className="pt-4 border-t border-[var(--c-border-band)] flex items-start gap-2 text-[11px] text-[var(--c-accent)] font-mono-chem">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span className="whitespace-pre-line">{batch.schedule}</span>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -538,11 +563,10 @@ export default function App() {
               <motion.div
                 key={n._id}
                 whileHover={{ scale: 1.01 }}
-                className={`relative overflow-hidden p-6 rounded-2xl border ${
-                  n.isImportant
-                    ? 'bg-[var(--c-hazard-bg)] border-[var(--c-hazard-border)]'
-                    : 'bg-[var(--c-surface)] border-[var(--c-border)]'
-                }`}
+                className={`relative overflow-hidden p-6 rounded-2xl border ${n.isImportant
+                  ? 'bg-[var(--c-hazard-bg)] border-[var(--c-hazard-border)]'
+                  : 'bg-[var(--c-surface)] border-[var(--c-border)]'
+                  }`}
               >
                 {n.isImportant && (
                   <div className="hazard-corner absolute -right-8 -top-8 w-16 h-16 rotate-45" />
@@ -708,13 +732,13 @@ export default function App() {
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-[var(--c-text)] text-sm">Phone / WhatsApp</h4>
-                  <p className="text-sm text-[var(--c-text-muted)]">+91 98765 43210</p>
+                  <p className="text-sm text-[var(--c-text-muted)]">+91 75010 12757</p>
                 </div>
               </div>
             </div>
 
             <a
-              href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+              href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[var(--c-bg-band)] hover:bg-[var(--c-accent)] hover:text-[var(--c-accent-ink)] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition duration-200"

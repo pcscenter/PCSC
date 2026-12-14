@@ -18,3 +18,13 @@ export interface GalleryItem {
   caption: string
   imageUrl: string
 }
+
+export interface Batch {
+  _id: string
+  title: string
+  targetClass: string
+  schedule: string
+  fees?: string
+  status?: 'open' | 'filling-fast' | 'closed'
+  description?: string
+}
