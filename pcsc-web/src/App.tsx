@@ -728,7 +728,7 @@ export default function App() {
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-[var(--c-text)] text-sm">Location Address</h4>
-                  <p className="text-sm text-[var(--c-text-muted)]">Progressive Chemistry Study Center, Main Road, Coaching Hub</p>
+                  <p className="text-sm text-[var(--c-text-muted)]">Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625</p>
                 </div>
               </div>
 
