@@ -260,8 +260,14 @@ export default function App() {
       <div className="sticky top-0 z-40 bg-[var(--c-bg-band)]/95 backdrop-blur border-b border-[var(--c-border-band)]">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[var(--c-accent)] flex items-center justify-center font-display font-bold text-[var(--c-accent-ink)] text-sm">Pc</div>
-            <span className="font-display font-semibold text-white text-sm tracking-tight">Progressive Chemistry</span>
+            <img
+              src="/logo.png"
+              alt="Progressive Chemistry Logo"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
+            <span className="font-display font-semibold text-white text-sm tracking-tight">
+              Progressive Chemistry
+            </span>
           </div>
 
           <nav className="hidden md:flex items-center gap-6 font-mono-chem text-[11px] tracking-widest text-slate-300">
@@ -283,7 +289,7 @@ export default function App() {
             </button>
 
             <a
-              href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+              href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 bg-[var(--c-accent)] hover:bg-[var(--c-accent-hover)] text-[var(--c-accent-ink)] font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors"
@@ -325,7 +331,7 @@ export default function App() {
                   </a>
                 ))}
                 <a
-                  href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+                  href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
@@ -762,7 +768,7 @@ export default function App() {
 
       {/* Floating WhatsApp button */}
       <a
-        href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+        href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 bg-[var(--c-accent)] text-[var(--c-accent-ink)] p-4 rounded-full shadow-2xl hover:bg-[var(--c-accent-hover)] transition-all hover:scale-110 z-50 flex items-center justify-center"
