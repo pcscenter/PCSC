@@ -130,7 +130,7 @@ export default function App() {
           client.fetch<Notice[]>(`*[_type == "notice"] | order(date desc)`),
           client.fetch<StudyMaterial[]>(`*[_type == "studyMaterial"]{ _id, title, classCategory, "pdfUrl": pdfFile.asset->url }`),
           client.fetch<GalleryItem[]>(`*[_type == "gallery"]{ _id, caption, "imageUrl": image.asset->url }`),
-          client.fetch<Batch[]>(`*[_type == "batch"]{ _id, title, targetClass, schedule, fees, status, description }`),
+          client.fetch<Batch[]>(`*[_type == "batch"]{ _id, title, targetClass, schedule, fees, status, description, "venue": coalesce(venue->{name, address, mapLink}, venue) }`),
         ])
         setNotices(noticeData)
         setMaterials(materialData)
@@ -321,7 +321,7 @@ export default function App() {
             </button>
 
             <a
-              href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+              href="https://wa.me/917501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 bg-[var(--c-accent)] hover:bg-[var(--c-accent-hover)] text-[var(--c-accent-ink)] font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors"
@@ -363,7 +363,7 @@ export default function App() {
                   </a>
                 ))}
                 <a
-                  href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+                  href="https://wa.me/917501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
@@ -861,7 +861,7 @@ export default function App() {
               <iframe
                 title={`${center.name} map`}
                 src={center.mapSrc}
-                className="w-full h-44 border-0 bg-slate-200"
+                className="w-full h-44 border-0 bg-slate-200 [@media(pointer:coarse)]:pointer-events-none"
                 loading="lazy"
               />
 
@@ -892,7 +892,7 @@ export default function App() {
       
       {/* Floating WhatsApp button */}
       <a
-        href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+        href="https://wa.me/917501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 bg-[var(--c-accent)] text-[var(--c-accent-ink)] p-4 rounded-full shadow-2xl hover:bg-[var(--c-accent-hover)] transition-all hover:scale-110 z-50 flex items-center justify-center"
