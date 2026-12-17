@@ -82,6 +82,38 @@ const batchStatus = {
   closed: { label: 'Closed', className: 'bg-[#FF8A65]/15 text-[#FF8A65]' },
 }
 
+{/* Center Locations Data — swap addresses & mapSrc when ready */ }
+const centers = [
+  {
+    id: 1,
+    name: 'Center 1 — Main Branch',
+    address: 'Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625',
+    mapSrc:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin',
+  },
+  {
+    id: 2,
+    name: 'Center 2',
+    address: 'Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625',
+    mapSrc:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin',
+  },
+  {
+    id: 3,
+    name: 'Center 3',
+    address: 'Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625',
+    mapSrc:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin',
+  },
+  {
+    id: 4,
+    name: 'Center 4',
+    address: 'Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625',
+    mapSrc:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin',
+  },
+]
+
 export default function App() {
   const [notices, setNotices] = useState<Notice[]>([])
   const [materials, setMaterials] = useState<StudyMaterial[]>([])
@@ -477,7 +509,7 @@ export default function App() {
           </div>
         </div>
       </motion.section>
-      
+
       {/* 3. BATCHES */}
       <section id="courses" className="py-20 px-6 bg-[var(--c-bg-band)] ink-grid">
         <div className="max-w-6xl mx-auto space-y-12">
@@ -500,12 +532,12 @@ export default function App() {
           ) : (
             <div
               className={`grid gap-6 ${batches.length === 1
-                  ? 'max-w-md mx-auto'
-                  : batches.length === 2
-                    ? 'md:grid-cols-2 max-w-3xl mx-auto'
-                    : batches.length === 3
-                      ? 'md:grid-cols-3'
-                      : 'md:grid-cols-2 lg:grid-cols-4'
+                ? 'max-w-md mx-auto'
+                : batches.length === 2
+                  ? 'md:grid-cols-2 max-w-3xl mx-auto'
+                  : batches.length === 3
+                    ? 'md:grid-cols-3'
+                    : 'md:grid-cols-2 lg:grid-cols-4'
                 }`}
             >
               {batches.map((batch) => {
@@ -521,7 +553,6 @@ export default function App() {
                     ? `₹${batch.fees}`
                     : batch.fees
 
-                // Supports both string `venue` and optional `{ name, address, mapLink }` object
                 const venueName =
                   typeof batch.venue === 'object' && batch.venue !== null ? batch.venue.name : null
                 const venueAddress =
@@ -791,70 +822,74 @@ export default function App() {
       </section>
 
       {/* 8. CONTACT */}
-      <section id="contact" className="py-20 px-6 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-10 items-start">
+      {/* 8. CONTACT */}
+      <section id="contact" className="py-16 px-6 max-w-6xl mx-auto space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-[var(--c-text)]">
+              Find your nearest center
+            </h2>
+            <p className="text-[var(--c-text-muted)]">
+              Ask about admission or batch availability, visit a center, then enroll.
+            </p>
+          </div>
 
-          <div className="space-y-7">
-            <div className="space-y-2">
-              <Eyebrow tone="teal">Coordinates</Eyebrow>
-              <h2 className="font-display text-3xl font-bold text-[var(--c-text)]">Find & Reach the Center</h2>
-              <p className="text-[var(--c-text-muted)] text-sm">Questions about admission or batch availability? Reach out directly.</p>
-            </div>
-
-            {/* Enrolment path — a genuine 3-step sequence */}
-            <div className="flex items-center gap-2 font-mono-chem text-[11px] tracking-wide text-[var(--c-text-muted)] flex-wrap">
-              <span className="bg-[var(--c-surface)] border border-[var(--c-border)] rounded-full px-3 py-1.5">Inquire</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--c-accent)]" />
-              <span className="bg-[var(--c-surface)] border border-[var(--c-border)] rounded-full px-3 py-1.5">Visit</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--c-accent)]" />
-              <span className="bg-[var(--c-bg-band)] text-white rounded-full px-3 py-1.5">Enroll</span>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="bg-[var(--c-teal-bg)] p-3 rounded-xl text-[var(--c-teal)] shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-[var(--c-text)] text-sm">Location Address</h4>
-                  <p className="text-sm text-[var(--c-text-muted)]">Progressive Chemistry Study Center, Hanschara, Muradpur, West Bengal - 721625</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="bg-[var(--c-teal-bg)] p-3 rounded-xl text-[var(--c-teal)] shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-[var(--c-text)] text-sm">Phone / WhatsApp</h4>
-                  <p className="text-sm text-[var(--c-text-muted)]">+91 75010 12757</p>
-                </div>
-              </div>
-            </div>
-
+          <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
+              href="https://wa.me/917501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[var(--c-bg-band)] hover:bg-[var(--c-accent)] hover:text-[var(--c-accent-ink)] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition duration-200"
+              className="inline-flex items-center justify-center gap-2 bg-[var(--c-bg-band)] hover:bg-[var(--c-accent)] hover:text-[var(--c-accent-ink)] text-white text-sm font-bold py-3 px-5 rounded-xl transition-colors"
             >
-              <MessageSquare className="w-5 h-5" /> Direct WhatsApp Admission Inquiry
+              <MessageSquare className="w-4 h-4" /> Message on WhatsApp
+            </a>
+            <a
+              href="tel:+917501012757"
+              className="inline-flex items-center justify-center gap-2 bg-[var(--c-surface)] border border-[var(--c-border)] hover:border-[var(--c-teal)] text-[var(--c-text)] text-sm font-bold py-3 px-5 rounded-xl transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[var(--c-teal)]" /> +91 75010 12757
             </a>
           </div>
+        </div>
 
-          {/* Embedded Google Map */}
-          <div className="bg-slate-200 rounded-3xl overflow-hidden h-80 border border-[var(--c-border)] shadow-inner">
-            <iframe
-              title="Study Center Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.238064372465!2d87.8878345!3d22.078723499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02e95a459c97ed%3A0x4e4fdd53061aa5c1!2sHanschara%20Market!5e0!3m2!1sen!2sin!4v1797253717360!5m2!1sen!2sin"
-              className="w-full h-full border-0"
-              loading="lazy"
-            />
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {centers.map((center) => (
+            <div
+              key={center.id}
+              className="flex flex-col bg-[var(--c-surface)] border border-[var(--c-border)] hover:border-[var(--c-teal)] rounded-2xl overflow-hidden transition-colors"
+            >
+              <iframe
+                title={`${center.name} map`}
+                src={center.mapSrc}
+                className="w-full h-44 border-0 bg-slate-200"
+                loading="lazy"
+              />
 
+              <div className="flex flex-col flex-1 p-4 gap-3">
+                <div className="space-y-1">
+                  <h3 className="font-display font-bold text-[var(--c-text)] text-base leading-snug">
+                    {center.name}
+                  </h3>
+                  <p className="text-xs text-[var(--c-text-muted)] leading-relaxed">
+                    {center.address}
+                  </p>
+                </div>
+
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${center.name}, ${center.address}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Get directions to ${center.name}`}
+                  className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[var(--c-teal)] hover:underline"
+                >
+                  <MapPin className="w-4 h-4" /> Get directions
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
-
+      
       {/* Floating WhatsApp button */}
       <a
         href="https://wa.me/7501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
