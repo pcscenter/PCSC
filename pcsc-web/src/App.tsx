@@ -477,7 +477,7 @@ export default function App() {
           </div>
         </div>
       </motion.section>
-
+      
       {/* 3. BATCHES */}
       <section id="courses" className="py-20 px-6 bg-[var(--c-bg-band)] ink-grid">
         <div className="max-w-6xl mx-auto space-y-12">
@@ -520,6 +520,18 @@ export default function App() {
                   batch.fees && /^\d+(\.\d+)?$/.test(String(batch.fees).trim())
                     ? `₹${batch.fees}`
                     : batch.fees
+
+                // Supports both string `venue` and optional `{ name, address, mapLink }` object
+                const venueName =
+                  typeof batch.venue === 'object' && batch.venue !== null ? batch.venue.name : null
+                const venueAddress =
+                  typeof batch.venue === 'string'
+                    ? batch.venue
+                    : typeof batch.venue === 'object' && batch.venue !== null
+                      ? batch.venue.address
+                      : null
+                const venueMapLink =
+                  typeof batch.venue === 'object' && batch.venue !== null ? batch.venue.mapLink : null
 
                 return (
                   <motion.div
@@ -567,6 +579,31 @@ export default function App() {
                           {batch.schedule}
                         </span>
                       </div>
+
+                      {/* Venue / Address */}
+                      {(venueName || venueAddress) && (
+                        <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                          <MapPin className="w-4 h-4 text-[var(--c-teal-band)] shrink-0 mt-0.5" />
+                          <div className="leading-relaxed whitespace-pre-line">
+                            {venueName && (
+                              <p className="font-medium text-white">{venueName}</p>
+                            )}
+                            {venueAddress && (
+                              <p className="text-slate-400">{venueAddress}</p>
+                            )}
+                            {venueMapLink && (
+                              <a
+                                href={venueMapLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block mt-1 font-mono-chem text-[11px] text-[var(--c-accent)] hover:underline"
+                              >
+                                View on Map →
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
 
                       {/* Fees Row */}
                       {formattedFees && (

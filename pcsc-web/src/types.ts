@@ -19,11 +19,18 @@ export interface GalleryItem {
   imageUrl: string
 }
 
+export interface BatchVenue {
+  name?: string
+  address?: string
+  mapLink?: string
+}
+
 export interface Batch {
   _id: string
   title: string
   targetClass: string
   schedule: string
+  venue?: string | BatchVenue
   fees?: string
   status?: 'open' | 'filling-fast' | 'closed'
   description?: string

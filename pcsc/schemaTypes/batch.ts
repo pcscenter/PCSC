@@ -22,6 +22,14 @@ export default {
       validation: (Rule: any) => Rule.required(),
     },
     {
+      name: 'venue',
+      title: 'Venue / Address',
+      type: 'text',
+      rows: 2,
+      description: 'Enter the full venue address (e.g., room number, building, landmark, city).',
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
       name: 'fees',
       title: 'Fees',
       type: 'string',
