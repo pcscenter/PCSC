@@ -509,7 +509,6 @@ export default function App() {
           </div>
         </div>
       </motion.section>
-
       {/* 3. BATCHES */}
       <section id="courses" className="py-20 px-6 bg-[var(--c-bg-band)] ink-grid">
         <div className="max-w-6xl mx-auto space-y-12">
@@ -553,16 +552,17 @@ export default function App() {
                     ? `₹${batch.fees}`
                     : batch.fees
 
-                const venueName =
-                  typeof batch.venue === 'object' && batch.venue !== null ? batch.venue.name : null
-                const venueAddress =
-                  typeof batch.venue === 'string'
-                    ? batch.venue
-                    : typeof batch.venue === 'object' && batch.venue !== null
-                      ? batch.venue.address
-                      : null
+                const venueObj =
+                  typeof batch.venue === 'object' && batch.venue !== null ? batch.venue : null
+                const venueStr =
+                  typeof batch.venue === 'string' ? batch.venue.trim() : null
+
+                const venueName = venueObj?.name?.trim() || null
+                const rawAddress = venueStr || venueObj?.address?.trim() || null
+                const isPastedUrl = rawAddress ? /^https?:\/\//i.test(rawAddress) : false
                 const venueMapLink =
-                  typeof batch.venue === 'object' && batch.venue !== null ? batch.venue.mapLink : null
+                  venueObj?.mapLink?.trim() || (isPastedUrl ? rawAddress : null)
+                const venueAddress = isPastedUrl ? null : rawAddress
 
                 return (
                   <motion.div
@@ -612,10 +612,10 @@ export default function App() {
                       </div>
 
                       {/* Venue / Address */}
-                      {(venueName || venueAddress) && (
-                        <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                      {(venueName || venueAddress || venueMapLink) && (
+                        <div className="flex items-start gap-2.5 text-xs text-slate-300 min-w-0">
                           <MapPin className="w-4 h-4 text-[var(--c-teal-band)] shrink-0 mt-0.5" />
-                          <div className="leading-relaxed whitespace-pre-line">
+                          <div className="leading-relaxed whitespace-pre-line break-words min-w-0">
                             {venueName && (
                               <p className="font-medium text-white">{venueName}</p>
                             )}
@@ -627,7 +627,7 @@ export default function App() {
                                 href={venueMapLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-block mt-1 font-mono-chem text-[11px] text-[var(--c-accent)] hover:underline"
+                                className="inline-block mt-0.5 font-mono-chem text-[11px] text-[var(--c-accent)] hover:underline"
                               >
                                 View on Map →
                               </a>
@@ -822,7 +822,6 @@ export default function App() {
       </section>
 
       {/* 8. CONTACT */}
-      {/* 8. CONTACT */}
       <section id="contact" className="py-16 px-6 max-w-6xl mx-auto space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 max-w-xl">
@@ -889,7 +888,7 @@ export default function App() {
           ))}
         </div>
       </section>
-      
+
       {/* Floating WhatsApp button */}
       <a
         href="https://wa.me/917501012757?text=Hello%2C%20I%20want%20to%20know%20about%20admissions"
